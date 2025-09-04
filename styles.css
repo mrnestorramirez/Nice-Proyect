@@ -1,0 +1,289 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  scroll-behavior: smooth;
+  scroll-margin-top: 1em;
+}
+
+.light_shadow {
+  background-image: linear-gradient(127deg, rgba(211, 211, 211, 0.5), transparent 20%),
+  linear-gradient(127deg, transparent 80%, rgba(211, 211, 211, 0.5));
+}
+
+hr {
+  max-width: 50%;
+  background-color: whitesmoke;
+  border: none;
+  border-radius: 50%;
+  height: 1px;
+  margin: .5em auto;
+}
+
+header {
+  background-color: skyblue;
+  color: whitesmoke;
+  text-shadow: 0px 0 10px black;
+  padding: 1em 2em;
+  text-align: center;
+}
+
+header h4 {
+  color: whitesmoke;
+  text-shadow: 0 0 3px black;
+}
+
+nav {
+  background-color: whitesmoke;
+}
+
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  list-style: none;
+}
+
+
+ul li:nth-child(5) {
+  min-width: 100%;
+  margin-left: auto;
+}
+
+ul li {
+  min-width: 50%;
+}
+
+ul li a {
+  font-variant: small-caps;
+  color: black;
+  display: inline-block;
+  padding: 1em;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+}
+
+ul li a:hover {
+  background-image: radial-gradient(circle, rgba(135, 207, 235, 0.3), transparent 90%);
+  color: black;
+}
+
+ul li:active {
+  background-color: skyblue;
+}
+
+ul li a:active {
+  color: white;
+}
+
+.gotop {
+  height: 3em;
+  width: 3em;
+  outline: 1px solid lightgrey;
+  border-radius: 50%;
+  position: fixed;
+  right: 6vmax;
+  bottom: 6vmax;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.gotop a {
+  color: lightgrey;
+  text-decoration: none;
+  font-size: 1em;
+  padding: 3em;
+  margin-top: -.3em;
+}
+
+.gotop a:hover, .gotop:hover {
+  color: skyblue;
+  outline-color: skyblue;
+  background-color: rgba(211, 211, 211, 0.5);
+  outline-width: 3px;
+}
+
+.gotop:active {
+  scale: 1.1;
+  box-shadow: 0 0 5px 5px grey;
+}
+
+main {
+  margin: .5em;
+  padding: 1em;
+  background-color: whitesmoke;
+  border: 1px solid lightgrey;
+  text-align: justify;
+  border-radius: 5px;
+}
+
+main article h2 {
+  margin-bottom: 1em;
+}
+
+main article p {
+  text-indent: 2em;
+  background-color: rgba(211, 211, 211, 0.3);
+  color: darkslategrey;
+  padding: .5em;
+  border-radius: 5px;
+}
+
+main article {
+  border: 1px solid lightgrey;
+  box-shadow: 0 1px 5px 1px lightgrey;
+  margin: 1em 0;
+  padding: 1em;
+  border-radius: 5px;
+}
+
+main article figure {
+  background-color: rgba(135, 207, 235, 0.3);
+  padding: 1em;
+  border-radius: 5px;
+  margin: 1em 0;
+}
+
+main article figure img {
+  width: 100%;
+  max-height: 35vmax;
+  object-fit: cover;
+  box-shadow: 0 1px 5px 3px grey;
+  border-radius: 5px;
+}
+
+main article figure figcaption {
+  text-align: center;
+  font-weight: 500;
+  padding: .5em;
+  letter-spacing: 3px;
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+}
+
+aside {
+  background-color: whitesmoke;
+  padding: 1em;
+  border: 1px solid lightgrey;
+  border-radius: 5px;
+  text-align: justify;
+  margin: .5em;
+}
+
+article:target {
+  animation-name: targetEffectAside;
+  animation-duration: .4s;
+  animation-iteration-count: 3;
+  animation-delay: .75s;
+  animation-fill-mode: both;
+  animation-direction: alternate;
+}
+
+article:target h2 {
+  animation-name: targetEffectHeader;
+  animation-duration: 3s;
+  animation-fill-mode: both;
+} 
+
+footer {
+  background-color: darkgrey;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2em;
+}
+
+footer p {
+  text-shadow: 0 0 5px black;
+}
+
+footer p:nth-child(2) {
+  color: skyblue;
+}
+
+
+
+@media (min-width: 600px) {
+  * {
+    scroll-margin-top: 4em;
+  }
+  header {
+    font-size: 150%;
+  }
+  nav {
+    position: sticky;
+    top: 0;
+  }
+  ul li, 
+  ul li:nth-child(5) {
+    min-width: unset;
+  }
+  .main_container {
+    display: flex;
+    justify-content: space-evenly;
+    margin: 1em 0;
+    flex-wrap: wrap;    
+  }
+  main {
+    width: 65%;
+    flex-grow: 1;
+  }
+  
+  main article p {
+    columns: 2 300px;
+    column-rule: 1px solid lightgrey;
+    column-gap: 3em;
+  }
+  main article h2 {
+    column-span: all;
+  }
+  section {
+    width: 30%;
+    max-width: 15em;
+    justify-content: space-between;
+  }
+  section aside {
+    height: 100%;
+  }
+  footer {
+    flex-direction: row;
+    justify-content: center;
+    gap: 1em;
+  }
+  footer p:nth-child(2) {
+    font-size: 1.5em;
+    margin-top: -.5em;
+    font-variant: small-caps;
+    font-weight: 600;
+  }
+  .gotop {
+    right: 3vmax;
+    bottom: 1.5em;
+  }
+}
+
+@keyframes targetEffectAside {
+  from {
+    box-shadow: 0 0 5px 3px skyblue;
+  }
+  to {
+    box-shadow: 0 0 5px 1px lightgrey;
+  }
+}
+
+@keyframes targetEffectHeader {
+  0%, 100% {
+    color: black;
+  }
+  50% {
+    color: skyblue;
+  }
+}
